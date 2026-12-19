@@ -17,9 +17,9 @@ LOADED = frozenset({"AGENTS.md", "CLAUDE.md", "SKILL.md"})
 WORKING = frozenset({"plans", "reviews"})
 # The statuses design:approach gives a requirements or design page. A page
 # under docs/ describes the project as it is and has none.
-STATUSES = frozenset({"proposed", "accepted"})
+STATUSES = frozenset({"proposed", "accepted", "built"})
 # Words older design pages still carry.
-OLDER_STATUSES = frozenset({"built", "superseded", "withdrawn", "agreed", "shipped"})
+OLDER_STATUSES = frozenset({"superseded", "withdrawn", "agreed", "shipped"})
 DESIGN_STATUSES = STATUSES | OLDER_STATUSES
 # The first word after any "Status" label, as a badge's alt text may carry, unless
 # a hyphen joins it to another word, as in "Built-in". "Proposed-2026-12-01" counts.
@@ -113,6 +113,12 @@ def designs_in_docs(documents: Mapping[PurePosixPath, Document]) -> Iterator[Fin
                 break
 
 
+def built(document: Document) -> bool:
+    """Whether the page's Status fact marks a design as built."""
+    words = (FIRST_WORD.match(status.value) for status in document.statuses)
+    return any(word is not None and word[1].casefold() == "built" for word in words)
+
+
 def resolve(
     root: Path, source: PurePosixPath, reference: Reference
 ) -> PurePosixPath | None:
@@ -129,7 +135,9 @@ def dead_references(
     root: Path, documents: Mapping[PurePosixPath, Document]
 ) -> Iterator[Finding]:
     for path, document in documents.items():
-        severity = Severity.WARNING if path.parts[0] in WORKING else Severity.ERROR
+        # A built design is never updated, so a link it has outlived only warns.
+        spent = path.parts[0] in WORKING or built(document)
+        severity = Severity.WARNING if spent else Severity.ERROR
         for reference in document.references:
             written = f"`{reference.written}`"
             if reference.root_absolute:
