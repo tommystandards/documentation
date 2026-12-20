@@ -19,7 +19,7 @@ Owns where a rule lives and how it is written so a reader can act on a case its 
 - Move a hook or check with the rule it enforces, and an open question with its section.
 - Enforce a material invariant with a tool or check, and give a tool-enforced rule one line naming its diagnostic.
 - Give a concrete example wherever a label could mean several things.
-- Link with repo-relative paths. Run `check-docs` from documentation-standards in CI: it fails a dead link or an instruction file nothing that loads instructions reaches, and only warns for a dead link in a plan or review note.
+- Link with repo-relative paths. Run `check-docs` from tommystandards/documentation in CI: it fails a dead link or an instruction file nothing that loads instructions reaches, and only warns for a dead link in a plan or review note.
 - Review a guidance change once: with the review command the agent's tooling provides where there is one, otherwise with the [review skill](../../tasks/review/SKILL.md).
 - Keep scratch analyses, investigation prompts and handoff notes in the project's working folder, and delete each once spent. Put a lasting rule in a document rather than agent memory.
 
