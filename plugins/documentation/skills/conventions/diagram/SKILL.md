@@ -52,4 +52,4 @@ A part's `kind` is `service` (the default), `person`, `store` or `queue`.
 
 ## Check
 
-Name what the diagram shows that a table cannot. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
+Name what the diagram shows that a table cannot, and check that its labels use the reader's words, as the [page layout convention](../page-layout/SKILL.md) says. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
