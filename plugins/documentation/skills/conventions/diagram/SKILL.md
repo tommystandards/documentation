@@ -18,7 +18,7 @@ Write each diagram in a fenced `mermaid` block and choose its kind by what it sh
 | `sequenceDiagram` | Messages between parts over time | Hand, with Mermaid's default layout |
 | `stateDiagram-v2` | States and their transitions | Hand, with Mermaid's default layout |
 
-Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blocks. Draw one idea per diagram: a current and a proposed design, or two alternatives, are separate diagrams. Name each part and move as the [page layout convention](../page-layout/SKILL.md) names things.
+Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blocks. Draw one idea per diagram: a current and a proposed design, or two alternatives, are separate diagrams. Word each label as the [page layout convention](../page-layout/SKILL.md) names things.
 
 ## Drawing a flowchart
 
