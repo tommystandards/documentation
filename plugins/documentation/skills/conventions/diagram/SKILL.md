@@ -18,7 +18,7 @@ Write each diagram in a fenced `mermaid` block and choose its kind by what it sh
 | `sequenceDiagram` | Messages between parts over time | Hand, with Mermaid's default layout |
 | `stateDiagram-v2` | States and their transitions | Hand, with Mermaid's default layout |
 
-Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blocks. Draw one idea per diagram: a current and a proposed design, or two alternatives, are separate diagrams. Word each label as the [page layout convention](../page-layout/SKILL.md) names things.
+Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blocks. Draw one idea per diagram: a current and a proposed design, or two alternatives, are separate diagrams.
 
 ## Drawing a flowchart
 
@@ -52,4 +52,4 @@ A part's `kind` is `service` (the default), `person`, `store` or `queue`.
 
 ## Check
 
-Name what the diagram shows that a table cannot, and check that each label names its thing in its reader's words. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
+Name what the diagram shows that a table cannot. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
