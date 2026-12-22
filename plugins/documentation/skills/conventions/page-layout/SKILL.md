@@ -9,9 +9,9 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 - Open with a table of the facts a reader checks first, such as status, owner, scope and date, then an "In 30 seconds" list of three to five bullets that carry the point.
 - Give each subject a numbered `##` section, separate sections with a `---` rule, and number subsections `### 2.1`. Link every cross-reference where it appears, with the destination's subject as the link text.
-- Write a design step by step, shallow before deep: the main diagram first where the design has what the [diagram convention](../diagram/SKILL.md) says only a diagram shows, and none otherwise, then a worked example as numbered steps with nested bullets, then the rest.
+- Write a design step by step, shallow before deep: the main diagram first where the design has what the [diagram convention](../diagram/SKILL.md) says only a diagram shows, and none otherwise, then a full design's decisions table, then a worked example as numbered steps with nested bullets, then the rest.
 - In a full design, the facts table links the requirements and the "In 30 seconds" list says how it works. With `## 1`, which holds the main diagram and the table of decisions [`design:approach`](https://github.com/tommystandards/design/blob/main/plugins/design/skills/conventions/approach/SKILL.md) names, they are the **high-level design**. `## 2` on is the detail, opening with the worked example.
-- Name each thing, in the text and diagram labels, in its reader's words rather than a type name or a coined term, and define each term where it first appears. Use a code name only where the text means that code, and in a design only in the detail.
+- Name each thing, in the text and diagram labels, in its reader's words rather than a type name or a coined term, and define each term where it first appears. Use a code name only where the text means that code, and in a design only after the worked example.
 - Show one example each of what the reader will see: the output, the saved data or the command.
 - Put items of the same shape, such as options, problems, decisions, risks or owners, in a table whose headers name the comparison. Use bullets for short independent points, and break any paragraph or bullet longer than three lines. Put option detail and question-and-answer pairs in `<details>` blocks, each summarised by its question or topic. Draw any flow by the [diagram convention](../diagram/SKILL.md).
 - Lay out a full design as below. A brief is one page, with numbered sections or a glossary only where it needs them, as [`design:approach`](https://github.com/tommystandards/design/blob/main/plugins/design/skills/conventions/approach/SKILL.md) says.
@@ -39,10 +39,10 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 (Where the diagram convention calls for one, the boundary diagram, drawn by `draw-diagram`.)
 
-| Decision | What it affects |
-| --- | --- |
-| One order id replaces both id maps | Shared data: stored orders are rewritten |
-| Events are kept in a journal | Cost: more storage |
+| Decision | Status | Why | What it affects |
+| --- | --- | --- | --- |
+| One order id replaces both id maps | Decided | A retry makes no duplicate | Shared data: stored orders are rewritten |
+| Events are kept in a journal | Decided | Missed events can be replayed | Cost: more storage |
 
 ---
 
@@ -78,4 +78,4 @@ Sources: [Order event contract](./order-event-contract.md), read 23 Oct 2026.
 
 ## Check
 
-Check that the opening table and "In 30 seconds" list alone carry the point, that a design leads with the main diagram where it has what the diagram convention says only a diagram shows, and then with a worked example, before the rest, that a full design's high-level design links the requirements, says how it works and holds the decisions table ahead of the worked example, that each thing is named in its reader's words and every term defined where it first appears, that the page shows what the reader will see, that no paragraph or bullet runs past three lines, and that each section link lands on its heading in the rendered page.
+Check that the opening table and "In 30 seconds" list alone carry the point, that a design leads with the main diagram where it has what the diagram convention says only a diagram shows, then with a full design's decisions table, then with a worked example, before the rest, that a full design's high-level design links the requirements and says how it works, that each thing is named in its reader's words and every term defined where it first appears, that the page shows what the reader will see, that no paragraph or bullet runs past three lines, and that each section link lands on its heading in the rendered page.
