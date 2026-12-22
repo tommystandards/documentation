@@ -22,6 +22,7 @@ Owns where a rule lives and how it is written so a reader can act on a case its 
 - Link with repo-relative paths. Run `check-docs` from tommystandards/documentation in CI: it fails a dead link or an instruction file nothing that loads instructions reaches, and only warns for a dead link in a plan or review note.
 - Review a guidance change once: with the review command the agent's tooling provides where there is one, otherwise with the [review skill](../../tasks/review/SKILL.md).
 - Keep scratch analyses, investigation prompts and handoff notes in the project's working folder, and delete each once spent. Put a lasting rule in a document rather than agent memory.
+- In a handoff note, quote the user's decisions word for word in a section of their own, apart from your findings and proposals, and mark each of those tested (you ran it), read (you saw it in a source) or proposed (not verified).
 
 Sort a rule by the cost of missing it:
 
@@ -33,4 +34,4 @@ Sort a rule by the cost of missing it:
 
 ## Check
 
-For each changed rule, name its one owner and check that every other mention links to it and that it depends on no plan, phase or ticket.
+For each changed rule, name its one owner and check that every other mention links to it and that it depends on no plan, phase or ticket. For a handoff note, check that the user's decisions are quoted apart and every finding and proposal is marked.
