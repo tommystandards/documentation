@@ -41,7 +41,7 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 | Decision | Status | Why | What it affects |
 | --- | --- | --- | --- |
-| One order id replaces both id maps | Decided | A retry makes no duplicate | Shared data: stored orders are rewritten |
+| One order id replaces each service's own | Decided | A retry makes no duplicate | Shared data: stored orders are rewritten |
 | Events are kept in a journal | Decided | Missed events can be replayed | Cost: more storage |
 
 ---
