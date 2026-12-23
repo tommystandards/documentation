@@ -103,6 +103,19 @@ def facts_page(status: str) -> str:
     return f"# Export\n\n| Fact | Value |\n| --- | --- |\n| Status | {status} |\n"
 
 
+def test_check_only_warns_about_a_built_design(repository: Repository) -> None:
+    root = repository(
+        {
+            "designs/export.md": facts_page("Built 1 Dec 2026") + "[old](gone.py)\n",
+            "designs/import.md": facts_page("Accepted") + "[old](gone.py)\n",
+        }
+    )
+    assert {(str(f.path), f.severity) for f in check(root)} == {
+        ("designs/export.md", Severity.WARNING),
+        ("designs/import.md", Severity.ERROR),
+    }
+
+
 def test_check_reports_a_design_under_docs(repository: Repository) -> None:
     root = repository({"docs/export/README.md": facts_page("Proposed 1 Dec 2026")})
     assert messages(check(root)) == [

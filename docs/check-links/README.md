@@ -16,11 +16,12 @@
   asks. A page is a design when a table above its first heading after the
   title has a `Status` body row, as in a facts table under `| Fact | Value |`,
   whose value starts with one of the statuses `design:approach` defines,
-  Proposed or Accepted, or one of the older words Built, Superseded, Withdrawn,
+  Proposed, Accepted or Built, or one of the older words Superseded, Withdrawn,
   Agreed or Shipped. The error names the line; move the page to `designs/`.
 
 A problem in `plans/` or `reviews/` is a warning, because those working
-documents are deleted once spent. Every other problem is an error. The command
+documents are deleted once spent. So is a dead link in a page marked Built, a
+design that is never updated. Every other problem is an error. The command
 reads the files Git tracks or would track, so ignored output is skipped.
 
 Run it from the repository root. It exits 0 when there are no errors, 1 when
