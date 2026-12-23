@@ -95,7 +95,7 @@ def check(root: Path) -> list[Finding]:
     return findings
 
 
-def status_word(value: str) -> str | None:
+def _status_word(value: str) -> str | None:
     """Return the word that names a Status fact's status, as written."""
     word = FIRST_WORD.match(value)
     return None if word is None else word[1]
@@ -107,7 +107,7 @@ def designs_in_docs(documents: Mapping[PurePosixPath, Document]) -> Iterator[Fin
         if path.parts[0] != "docs":
             continue
         for status in document.statuses:
-            word = status_word(status.value)
+            word = _status_word(status.value)
             if word is not None and word.casefold() in DESIGN_STATUSES:
                 yield Finding(
                     path,
@@ -121,7 +121,7 @@ def designs_in_docs(documents: Mapping[PurePosixPath, Document]) -> Iterator[Fin
 
 def built(document: Document) -> bool:
     """Whether the page's Status fact marks a design as built."""
-    words = (status_word(status.value) for status in document.statuses)
+    words = (_status_word(status.value) for status in document.statuses)
     return any(word is not None and word.casefold() == "built" for word in words)
 
 
