@@ -25,7 +25,7 @@ Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blo
 Draw both flowchart kinds with `draw-diagram`: write the spec, run it, and paste what it prints. Put the spec under the diagram in a `<details>` block summarised "Diagram spec", and change a diagram by editing its spec and drawing it again. A spec's ids are a letter, then letters, digits or `_`; a question has at least two answers; the start reaches every node, and every node reaches an outcome.
 
 ```sh
-uvx --from "git+https://github.com/tommystandards/documentation-standards#subdirectory=packages/draw-diagram" draw-diagram spec.toml
+uvx --from "git+https://github.com/tommystandards/documentation#subdirectory=packages/draw-diagram" draw-diagram spec.toml
 ```
 
 ```toml
@@ -52,4 +52,4 @@ A part's `kind` is `service` (the default), `person`, `store` or `queue`.
 
 ## Check
 
-Name what the diagram shows that a table cannot. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
+Name what the diagram shows that a table cannot, and check that its labels use the reader's words, as the [page layout convention](../page-layout/SKILL.md) says. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.

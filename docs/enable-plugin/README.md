@@ -4,7 +4,7 @@ To try the local checkout in Claude Code, start a session in the project whose
 README you want to review. Pass the path to this plugin checkout.
 
 ```sh
-claude --plugin-dir /path/to/documentation-standards/plugins/documentation
+claude --plugin-dir /path/to/documentation/plugins/documentation
 ```
 
 Invoke `/documentation:repository-readme` and name the
@@ -12,8 +12,8 @@ README you want reviewed.
 
 ## Install from the marketplace
 
-Every tjentic plugin is installed from one marketplace, `tommystandards/marketplace`,
-as `<name>@tjentic`. The marketplace pins the commit of each plugin. This
+Every tommystandards plugin is installed from one marketplace, `tommystandards/marketplace`,
+as `<name>@tommystandards`. The marketplace pins the commit of each plugin. This
 repository publishes no marketplace of its own, and its plugin lives at
 `plugins/documentation/`.
 
@@ -22,7 +22,7 @@ repository publishes no marketplace of its own, and its plugin lives at
 
   ```sh
   claude plugin marketplace add tommystandards/marketplace
-  claude plugin install documentation@tjentic --scope local
+  claude plugin install documentation@tommystandards --scope local
   ```
 
   Open a fresh session in that project.
@@ -30,11 +30,11 @@ repository publishes no marketplace of its own, and its plugin lives at
 
   ```sh
   codex plugin marketplace add tommystandards/marketplace
-  codex plugin add documentation@tjentic
+  codex plugin add documentation@tommystandards
   ```
 
   For project-only use, set `enabled = false` under
-  `[plugins."documentation@tjentic"]` in the user config and
+  `[plugins."documentation@tommystandards"]` in the user config and
   `enabled = true` under the same table in the trusted project's
   `.codex/config.toml`. Start or resume a session and select
   `documentation:repository-readme` from the skill picker.
