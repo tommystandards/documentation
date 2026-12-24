@@ -18,8 +18,8 @@
   whose value starts with one of the statuses `design:approach` defines,
   Proposed, Accepted or Built, or one of the older words Superseded, Withdrawn,
   Agreed or Shipped. The error names the line; move the page to `designs/`.
-- Every Proposed design has a `mermaid` block or a `Diagram` row that says why
-  it has none, as the
+- Every Proposed design has a `mermaid` block, or a `Diagram` row beside its
+  `Status` row whose value is `None:` and the reason, as the
   [page layout convention](../../plugins/documentation/skills/conventions/page-layout/SKILL.md)
   asks. A design here is a page in a `designs/` folder, other than a
   `requirements.md`, whose `Status` row, read as above, starts with Proposed.

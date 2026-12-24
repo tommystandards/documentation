@@ -229,6 +229,7 @@ def test_check_reports_a_proposed_design_that_hides_its_missing_diagram(
         facts_page("Proposed") + DIAGRAM,
         facts_page("Proposed") + "| Diagram | None: the steps are linear |\n",
         facts_page("Proposed") + "| **Diagram:** | **none:** `export` is alone |\n",
+        facts_page("Proposed") + "| Diagram | None: `--force` is one flag |\n",
         facts_page("Accepted 1 Dec 2026"),
         facts_page("Built in #12"),
     ],
@@ -244,6 +245,7 @@ def test_check_accepts_a_design_with_a_diagram_a_reason_or_a_later_status(
     [
         "| Diagram | None |\n",
         "| Diagram | None: |\n",
+        "| Diagram | None: <why> |\n",
         "| Diagram | See section 2 |\n",
         "\n## 1. Facts\n\n| Fact | Value |\n| --- | --- |\n"
         "| Diagram | None: the steps are linear |\n",
@@ -257,6 +259,14 @@ def test_check_reports_a_proposed_design_without_a_diagram_or_a_visible_reason(
     root = repository({"designs/export.md": facts_page("Proposed") + rest})
     (finding,) = check(root)
     assert (finding.severity, finding.line) == (Severity.ERROR, 5)
+
+
+def test_check_only_warns_about_a_missing_diagram_in_a_working_document(
+    repository: Repository,
+) -> None:
+    root = repository({"plans/export/designs/export.md": facts_page("Proposed")})
+    (finding,) = check(root)
+    assert finding.severity is Severity.WARNING
 
 
 def test_check_accepts_proposed_requirements_without_a_diagram(

@@ -26,7 +26,7 @@ DESIGN_STATUSES = STATUSES | OLDER_STATUSES
 FIRST_WORD = re.compile(r"\W*(?:status\W+)?(\w+)(?!\w|-[^\W\d])", re.IGNORECASE)
 
 # A Diagram fact that says a design has no diagram, and why.
-NO_DIAGRAM = re.compile(r"none:\s*\w", re.IGNORECASE)
+NO_DIAGRAM = re.compile(r"none:.*\w", re.IGNORECASE)
 
 
 class RepositoryError(CheckDocsError):
@@ -95,7 +95,7 @@ def check(root: Path) -> list[Finding]:
         if instruction(path) and path not in reached
     )
     findings.extend(designs_in_docs(documents))
-    findings.extend(designs_without_diagram(documents))
+    findings.extend(_designs_without_diagram(documents))
     return findings
 
 
@@ -123,7 +123,7 @@ def designs_in_docs(documents: Mapping[PurePosixPath, Document]) -> Iterator[Fin
                 break
 
 
-def designs_without_diagram(
+def _designs_without_diagram(
     documents: Mapping[PurePosixPath, Document],
 ) -> Iterator[Finding]:
     """Report proposed designs that neither have a diagram nor say why not."""
@@ -141,7 +141,7 @@ def designs_without_diagram(
             continue
         yield Finding(
             path,
-            Severity.ERROR,
+            Severity.WARNING if path.parts[0] in WORKING else Severity.ERROR,
             "a proposed design has no `mermaid` diagram and doesn't say why; "
             "draw one, or add the row `| Diagram | None: <why> |` beside its Status",
             status.line,

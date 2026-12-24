@@ -90,7 +90,7 @@ class Document:
             tuple(reference for reference in references if reference is not None),
             frozenset(anchors),
             facts(tokens),
-            any(mermaid(token) for token in tokens),
+            any(_mermaid(token) for token in tokens),
         )
 
 
@@ -108,7 +108,7 @@ def targets(tokens: list[Token]) -> list[str]:
     return found
 
 
-def mermaid(token: Token) -> bool:
+def _mermaid(token: Token) -> bool:
     """Whether this is a fenced block that GitHub draws as a Mermaid diagram."""
     return token.type == "fence" and token.info.split()[:1] == ["mermaid"]
 
