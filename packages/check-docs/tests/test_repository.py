@@ -201,5 +201,76 @@ def test_check_accepts_a_page_that_describes_the_project(
 def test_check_accepts_a_design_outside_the_top_level_docs(
     repository: Repository, path: str
 ) -> None:
+    root = repository({path: facts_page("Accepted 1 Dec 2026")})
+    assert check(root) == []
+
+
+DIAGRAM = "\n## 1. How it works\n\n```mermaid\nflowchart TB\n    a --> b\n```\n"
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["designs/export.md", "designs/export/design.md", "packages/a/designs/export.md"],
+)
+def test_check_reports_a_proposed_design_that_hides_its_missing_diagram(
+    repository: Repository, path: str
+) -> None:
     root = repository({path: facts_page("Proposed 1 Dec 2026")})
+    assert messages(check(root)) == [
+        f"error: {path}:5: a proposed design has no `mermaid` diagram and doesn't "
+        "say why; draw one, or add the row `| Diagram | None: <why> |` "
+        "beside its Status"
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        facts_page("Proposed") + DIAGRAM,
+        facts_page("Proposed") + "| Diagram | None: the steps are linear |\n",
+        facts_page("Proposed") + "| **Diagram:** | **none:** `export` is alone |\n",
+        facts_page("Proposed") + "| Diagram | None: `--force` is one flag |\n",
+        facts_page("Accepted 1 Dec 2026"),
+        facts_page("Built in #12"),
+    ],
+)
+def test_check_accepts_a_design_with_a_diagram_a_reason_or_a_later_status(
+    repository: Repository, text: str
+) -> None:
+    assert check(repository({"designs/export.md": text})) == []
+
+
+@pytest.mark.parametrize(
+    "rest",
+    [
+        "| Diagram | None |\n",
+        "| Diagram | None: |\n",
+        "| Diagram | None: <why> |\n",
+        "| Diagram | See section 2 |\n",
+        "\n## 1. Facts\n\n| Fact | Value |\n| --- | --- |\n"
+        "| Diagram | None: the steps are linear |\n",
+        "\n```text\nflowchart TB\n```\n",
+        "\n````markdown\n```mermaid\nflowchart TB\n```\n````\n",
+    ],
+)
+def test_check_reports_a_proposed_design_without_a_diagram_or_a_visible_reason(
+    repository: Repository, rest: str
+) -> None:
+    root = repository({"designs/export.md": facts_page("Proposed") + rest})
+    (finding,) = check(root)
+    assert (finding.severity, finding.line) == (Severity.ERROR, 5)
+
+
+def test_check_only_warns_about_a_missing_diagram_in_a_working_document(
+    repository: Repository,
+) -> None:
+    root = repository({"plans/export/designs/export.md": facts_page("Proposed")})
+    (finding,) = check(root)
+    assert finding.severity is Severity.WARNING
+
+
+def test_check_accepts_proposed_requirements_without_a_diagram(
+    repository: Repository,
+) -> None:
+    root = repository({"designs/export/requirements.md": facts_page("Proposed")})
     assert check(root) == []
