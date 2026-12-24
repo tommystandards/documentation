@@ -116,3 +116,16 @@ def test_statuses_lists_every_status_row_in_the_opening() -> None:
 )
 def test_statuses_is_empty_without_a_status_row_in_the_opening(text: str) -> None:
     assert Document.parse(text).statuses == ()
+
+
+@pytest.mark.parametrize(
+    ("text", "drawn"),
+    [
+        ("# Page\n\n```mermaid\nflowchart TB\n```\n", True),
+        ("- Step\n\n  ~~~ mermaid\n  flowchart TB\n  ~~~\n", True),
+        ("```toml\nkind = 'boundary'\n```\n", False),
+        ("Draw it in `mermaid`.\n", False),
+    ],
+)
+def test_parse_finds_a_mermaid_block(text: str, drawn: bool) -> None:
+    assert Document.parse(text).has_diagram is drawn

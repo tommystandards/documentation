@@ -8,7 +8,7 @@ from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
-from check_docs.documents import Document, Reference
+from check_docs.documents import Document, Fact, Reference
 from check_docs.errors import CheckDocsError
 
 # Claude Code and Codex load these files themselves.
@@ -24,6 +24,9 @@ DESIGN_STATUSES = STATUSES | OLDER_STATUSES
 # The first word after any "Status" label, as a badge's alt text may carry, unless
 # a hyphen joins it to another word, as in "Built-in". "Proposed-2026-12-01" counts.
 FIRST_WORD = re.compile(r"\W*(?:status\W+)?(\w+)(?!\w|-[^\W\d])", re.IGNORECASE)
+
+# A Diagram fact that says a design has no diagram, and why.
+NO_DIAGRAM = re.compile(r"none:\s*\w", re.IGNORECASE)
 
 
 class RepositoryError(CheckDocsError):
@@ -73,7 +76,7 @@ def instruction(path: PurePosixPath) -> bool:
 
 
 def check(root: Path) -> list[Finding]:
-    """Report dead references, unreachable instruction files and designs in docs/."""
+    """Report every problem in the Markdown files under the root."""
     root = root.resolve()
     documents = {
         path: Document.parse((root / path).read_text(encoding="utf-8"))
@@ -92,6 +95,7 @@ def check(root: Path) -> list[Finding]:
         if instruction(path) and path not in reached
     )
     findings.extend(designs_in_docs(documents))
+    findings.extend(designs_without_diagram(documents))
     return findings
 
 
@@ -119,10 +123,43 @@ def designs_in_docs(documents: Mapping[PurePosixPath, Document]) -> Iterator[Fin
                 break
 
 
+def designs_without_diagram(
+    documents: Mapping[PurePosixPath, Document],
+) -> Iterator[Finding]:
+    """Report proposed designs that neither have a diagram nor say why not."""
+    for path, document in documents.items():
+        # A brief is designs/<change>.md and a full design designs/<change>/design.md,
+        # beside a requirements.md that holds no design.
+        if "designs" not in path.parts[:-1] or path.name == "requirements.md":
+            continue
+        status = _status(document, "proposed")
+        if status is None or document.has_diagram:
+            continue
+        if any(
+            NO_DIAGRAM.match(fact.value) for fact in document.facts_named("diagram")
+        ):
+            continue
+        yield Finding(
+            path,
+            Severity.ERROR,
+            "a proposed design has no `mermaid` diagram and doesn't say why; "
+            "draw one, or add the row `| Diagram | None: <why> |` beside its Status",
+            status.line,
+        )
+
+
+def _status(document: Document, word: str) -> Fact | None:
+    """Return the page's Status fact that gives it this status, if one does."""
+    for status in document.statuses:
+        written = _status_word(status.value)
+        if written is not None and written.casefold() == word:
+            return status
+    return None
+
+
 def built(document: Document) -> bool:
     """Whether the page's Status fact marks a design as built."""
-    words = (_status_word(status.value) for status in document.statuses)
-    return any(word is not None and word.casefold() == "built" for word in words)
+    return _status(document, "built") is not None
 
 
 def resolve(

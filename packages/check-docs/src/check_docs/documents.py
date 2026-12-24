@@ -58,14 +58,19 @@ class Document:
     references: tuple[Reference, ...]
     anchors: frozenset[str]
     facts: tuple[Fact, ...]
+    has_diagram: bool
 
     @property
     def statuses(self) -> tuple[Fact, ...]:
         """The Status rows in the page's opening."""
+        return self.facts_named("status")
+
+    def facts_named(self, name: str) -> tuple[Fact, ...]:
+        """The rows in the page's opening with this name, whatever its case."""
         return tuple(
             fact
             for fact in self.facts
-            if fact.name.removesuffix(":").strip().casefold() == "status"
+            if fact.name.removesuffix(":").strip().casefold() == name.casefold()
         )
 
     @classmethod
@@ -85,6 +90,7 @@ class Document:
             tuple(reference for reference in references if reference is not None),
             frozenset(anchors),
             facts(tokens),
+            any(mermaid(token) for token in tokens),
         )
 
 
@@ -100,6 +106,11 @@ def targets(tokens: list[Token]) -> list[str]:
             elif child.type == "text":
                 found.extend(IMPORT.findall(child.content))
     return found
+
+
+def mermaid(token: Token) -> bool:
+    """Whether this is a fenced block that GitHub draws as a Mermaid diagram."""
+    return token.type == "fence" and token.info.split()[:1] == ["mermaid"]
 
 
 def facts(tokens: Sequence[Token]) -> tuple[Fact, ...]:

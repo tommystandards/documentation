@@ -1,4 +1,4 @@
-"""Report dead Markdown links, unreachable instruction files and designs in docs/."""
+"""Report dead links, unreachable instruction files and misplaced or undrawn designs."""
 
 import argparse
 import sys

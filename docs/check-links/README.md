@@ -18,6 +18,13 @@
   whose value starts with one of the statuses `design:approach` defines,
   Proposed, Accepted or Built, or one of the older words Superseded, Withdrawn,
   Agreed or Shipped. The error names the line; move the page to `designs/`.
+- Every Proposed design has a `mermaid` block or a `Diagram` row that says why
+  it has none, as the
+  [page layout convention](../../plugins/documentation/skills/conventions/page-layout/SKILL.md)
+  asks. A design here is a page in a `designs/` folder, other than a
+  `requirements.md`, whose `Status` row, read as above, starts with Proposed.
+  A page with any other status, or none, is not checked. The check can't tell
+  whether the reason is a good one; the reader does.
 
 A problem in `plans/` or `reviews/` is a warning, because those working
 documents are deleted once spent. So is a dead link in a page marked Built, a
