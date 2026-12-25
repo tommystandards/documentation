@@ -20,7 +20,7 @@ Owns where a rule lives and how it is written so a reader can act on a case its 
 - Enforce a material invariant with a tool or check, and give a tool-enforced rule one line naming its diagnostic.
 - Give a concrete example wherever a label could mean several things.
 - Link with repo-relative paths. Run `check-docs` from tommystandards/documentation in CI: it fails a dead link or an instruction file nothing that loads instructions reaches, and only warns for a dead link in a plan, a review note or a built design.
-- Review a guidance change once: with the review command the agent's tooling provides where there is one, otherwise with the [review skill](../../tasks/review/SKILL.md).
+- Review a guidance change once: with the review command the agent's tooling provides where there is one, otherwise with the [review skill](../../tasks/review/SKILL.md). A check of your own fixes that the tooling or the project asks for first isn't that review.
 - Keep scratch analyses, investigation prompts and handoff notes in the project's working folder, and delete each once spent. Put a lasting rule in a document rather than agent memory.
 - In a handoff note, quote the user's decisions word for word in a section of their own, apart from your findings and proposals, and mark each of those tested (you ran it), read (you saw it in a source) or proposed (not verified).
 
