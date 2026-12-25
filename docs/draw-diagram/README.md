@@ -48,11 +48,11 @@ text = "Has the review passed?"
 answers = { yes = "merge", no = "fix" }
 
 [steps.fix]
-text = "The author fixes it and pushes again"
+text = "The author fixes what failed and pushes again"
 then = "checks"
 
 [outcomes.merge]
-text = "Merge it"
+text = "Merge the pull request"
 ```
 
 This prints the block below, which GitHub draws:
@@ -68,8 +68,8 @@ flowchart TB
     start(["A pull request is pushed"])
     checks{"Do the checks pass?"}
     reviewed{"Has the review passed?"}
-    fix["The author fixes it<br>and pushes again"]
-    merge("Merge it")
+    fix["The author fixes what<br>failed and pushes again"]
+    merge("Merge the pull request")
 
     start --> checks
     checks -->|"yes"| reviewed

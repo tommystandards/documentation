@@ -24,11 +24,10 @@ Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blo
 
 Draw for a reader who hasn't seen the page, the code or the conversation.
 
-- Write each label so it makes sense on its own: who does what to which thing, and why where the reader would ask. Name the thing instead of writing "it" or "the answer", and explain a term they may not know or use plain words.
-- Show only the parts the reader must tell apart, about five at most, each named by what it is, as in `Sam, a customer`. Draw a system as one part unless the diagram is about how its inner parts work together.
-- Show only the steps the reader would miss, about ten arrows at most. Leave out inner workings, such as a check that passes, a lock or a reply that says nothing new.
-- In a `sequenceDiagram`, follow one real case, the page's worked example where it has one, with its real names and values, from what started it to what came of it.
-- Follow one path, with one alternative at most. Put a choice between several outcomes in a decision flow or a table.
+- Write each arrow so that it and the parts it joins make sense on their own: who does what to which thing, and why where the reader would ask. In any label, name the thing instead of writing "it" or "the answer", and explain a term the reader may not know or use plain words.
+- Name each part by what it is, as in `Sam, a customer`. Draw a system as one part unless the diagram is about how its inner parts work together.
+- In a `sequenceDiagram`, follow one real case, the page's worked example where it has one, with its real names and values, from what started it to what came of it. Show one path, with one alternative at most, and put a choice between several outcomes in a decision flow or a table.
+- Keep a `sequenceDiagram` to the parts and steps the reader would miss, about five parts and ten arrows at most. Leave out inner workings, such as a check that passes, a lock or a reply that says nothing new.
 
 ```text
 Instead of: charge(order, amount)   Write: Asks for £40 from Sam's card
@@ -44,7 +43,7 @@ sequenceDiagram
     S->>W: Buys a £40 lamp
     W->>B: Asks for £40 from Sam's card
     Note over W,B: The connection drops, so the shop can't tell whether Sam paid
-    W->>B: Asks again with the same order number, so Sam can't be charged twice
+    W->>B: Asks for the £40 again with the same order number, so Sam can't be charged twice
     B-->>W: Says Sam already paid the first time
     W-->>S: Confirms the lamp is on its way
 ```
@@ -61,8 +60,8 @@ uvx --from "git+https://github.com/tommystandards/documentation#subdirectory=pac
 kind = "decision-flow"
 start = { text = "A pull request is pushed", then = "checks" }
 questions.checks = { text = "Do the checks pass?", answers = { yes = "merge", no = "fix" } }
-steps.fix = { text = "The author fixes it and pushes again", then = "checks" }
-outcomes.merge = { text = "Merge it" }
+steps.fix = { text = "The author fixes what failed and pushes again", then = "checks" }
+outcomes.merge = { text = "Merge the pull request" }
 ```
 
 ```toml
@@ -81,4 +80,4 @@ A part's `kind` is `service` (the default), `person`, `store` or `queue`.
 
 ## Check
 
-Name what the diagram shows better than prose or a table, and check that its labels use the reader's words, as the [page layout convention](../page-layout/SKILL.md) says. Read each label with the page covered, and check that it alone says who does what to which thing, and that no arrow could go without the reader missing it. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
+Name what the diagram shows better than prose or a table, and check that its labels use the reader's words, as the [page layout convention](../page-layout/SKILL.md) says. Read each arrow and the parts it joins with the page covered, and check that they alone say who does what to which thing, and that a `sequenceDiagram` has no arrow the reader wouldn't miss. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
