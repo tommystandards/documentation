@@ -8,10 +8,13 @@ description: Use when reviewing a commit, PR, range or working change that touch
 Review a change that touches only documentation or agent metadata, such as Markdown, instruction files, plans, `docs/` and skills, in one pass. Review a change to runtime or product code, a package manifest or lockfile, migrations or CI test selection as code instead. A change that only deletes files has nothing to review; list the surviving files to find out:
 
 ```sh
-git diff --diff-filter=ACMRT --name-only "<base>..<head>"
+git diff --diff-filter=ACMRT --name-only "<base>..<head>"   # one commit: "<commit>^..<commit>"
+# a working change:
+git diff --diff-filter=ACMRT --name-only HEAD
+git ls-files --others --exclude-standard
 ```
 
-Run the client's built-in review first, on the changed documents, unless you are inside it or the caller says it has already run. Where the project selects `dev`, run it as `dev:review`'s "Run the native reviewer" says. Then cover each of these:
+Run the client's built-in review first, on the changed documents, unless you are inside it or the caller says it has already run. Where the project selects `dev`, run it as `dev:review`'s "Run the native reviewer" says. Then cover each point below. To check fixes, hold both to the lines the fixes changed, and say whether each earlier finding is settled.
 
 - **Accuracy.** Paths, headings, names, commands, flags and behaviour match the repository.
 - **Contradiction.** Changed rules agree with sibling and local guidance.
