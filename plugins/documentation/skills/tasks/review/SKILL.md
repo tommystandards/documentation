@@ -11,7 +11,7 @@ Review a change that touches only documentation or agent metadata, such as Markd
 git diff --diff-filter=ACMRT --name-only "<base>..<head>"
 ```
 
-Cover each of these:
+Run the client's built-in review first, on the changed documents, unless you are inside it or the caller says it has already run. Where the project selects `dev`, run it as `dev:review`'s "Run the native reviewer" says. Then cover each of these:
 
 - **Accuracy.** Paths, headings, names, commands, flags and behaviour match the repository.
 - **Contradiction.** Changed rules agree with sibling and local guidance.
