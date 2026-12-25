@@ -55,9 +55,9 @@ flowchart TB
     end
 
     developer -->|"1 submits an order"| api
-    api -->|"2 queues it"| queue
-    queue -->|"3 hands it over"| worker
-    worker -->|"4 stores it once"| orders
+    api -->|"2 queues the order"| queue
+    queue -->|"3 hands over the order"| worker
+    worker -->|"4 stores the order once"| orders
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328

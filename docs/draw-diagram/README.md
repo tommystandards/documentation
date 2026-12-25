@@ -122,13 +122,13 @@ detail = "The developer submits an order over HTTP"
 [[moves]]
 source = "api"
 target = "worker"
-what = "queues it"
+what = "queues the order"
 detail = "The API queues the order for the worker"
 
 [[moves]]
 source = "worker"
 target = "orders"
-what = "stores it"
+what = "stores the order"
 detail = "The worker writes the order and its outbox row in one transaction"
 
 [[moves]]
@@ -140,7 +140,7 @@ detail = "The relay publishes the outbox row as an event"
 [[moves]]
 source = "topic"
 target = "billing"
-what = "delivers it"
+what = "delivers the event"
 detail = "The topic delivers the event to billing"
 ```
 
@@ -164,10 +164,10 @@ flowchart TB
     billing["Billing service"]:::outside
 
     developer -->|"1 submits an order"| api
-    api -->|"2 queues it"| worker
-    worker -->|"3 stores it"| orders
+    api -->|"2 queues the order"| worker
+    worker -->|"3 stores the order"| orders
     worker -->|"4 publishes an event"| topic
-    topic -->|"5 delivers it"| billing
+    topic -->|"5 delivers the event"| billing
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
