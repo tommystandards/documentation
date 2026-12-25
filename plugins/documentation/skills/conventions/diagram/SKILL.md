@@ -24,14 +24,14 @@ Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blo
 
 Draw for a reader who hasn't seen the page, the code or the conversation.
 
-- Write each arrow so that it and the parts it joins make sense on their own: who does what to which thing, and why where the reader would ask. In any label, name the thing instead of writing "it" or "the answer", and explain a term the reader may not know or use plain words.
-- Name each part by what it is, as in `Sam, a customer`. Draw a system as one part unless the diagram is about how its inner parts work together.
+- Write each arrow of a sequence or boundary diagram so that it and the parts it joins make sense on their own: who does what to which thing, and why where the reader would ask. In any label, name the thing instead of writing "it" or "the answer", and explain a term the reader may not know or use plain words.
+- Name each part by what it is, as in `Sam, a customer`.
 - In a `sequenceDiagram`, follow one real case, the page's worked example where it has one, with its real names and values, from what started it to what came of it. Show one path, with one alternative at most, and put a choice between several outcomes in a decision flow or a table.
-- Keep a `sequenceDiagram` to the parts and steps the reader would miss, about five parts and ten arrows at most. Leave out inner workings, such as a check that passes, a lock or a reply that says nothing new.
+- Keep a `sequenceDiagram` to the parts and steps the reader would miss, about five parts and ten arrows at most. Draw a system as one part unless the diagram is about how its inner parts work together, and leave out inner workings, such as a check that passes, a lock or a reply that says nothing new.
 
 ```text
 Instead of: charge(order, amount)   Write: Asks for £40 from Sam's card
-Instead of: Keep the answer         Write: Saves which card Sam chose, to offer it next time
+Instead of: Keep the answer         Write: Saves which card Sam chose, to offer that card next time
 Instead of: Asks for the lock       Write: Waits, because only one order can be charged at a time
 ```
 
@@ -80,4 +80,4 @@ A part's `kind` is `service` (the default), `person`, `store` or `queue`.
 
 ## Check
 
-Name what the diagram shows better than prose or a table, and check that its labels use the reader's words, as the [page layout convention](../page-layout/SKILL.md) says. Read each arrow and the parts it joins with the page covered, and check that they alone say who does what to which thing, and that a `sequenceDiagram` has no arrow the reader wouldn't miss. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
+Name what the diagram shows better than prose or a table, and check that its labels use the reader's words, as the [page layout convention](../page-layout/SKILL.md) says. With the page covered, check that every label is clear, that each arrow of a sequence or boundary diagram says, with the parts it joins, who does what to which thing, and that a `sequenceDiagram` has no arrow the reader wouldn't miss. Draw each flowchart's spec again and compare it with the page. Open the page on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
