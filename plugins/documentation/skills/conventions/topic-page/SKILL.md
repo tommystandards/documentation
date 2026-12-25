@@ -1,6 +1,8 @@
 ---
 name: topic-page
 description: Use when writing, updating or reviewing a page under docs/, such as docs/[topic]/README.md, that explains how the project works or walks through a task.
+metadata:
+  covers-files: ["docs/**/*.md"]
 ---
 
 # Topic page

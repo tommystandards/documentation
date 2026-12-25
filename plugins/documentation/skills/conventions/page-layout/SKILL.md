@@ -1,6 +1,8 @@
 ---
 name: page-layout
 description: Use when writing, restructuring or reviewing a vision, requirements, design or decision page.
+metadata:
+  covers-files: ["designs/**/*.md"]
 ---
 
 # Page layout

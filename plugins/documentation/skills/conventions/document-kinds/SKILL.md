@@ -1,6 +1,8 @@
 ---
 name: document-kinds
 description: Use when creating a Markdown document, or deciding which kind of document a piece of writing is, where it lives, who owns its rules, or when to delete or freeze it.
+metadata:
+  covers-files: ["docs/**/*.md", "designs/**/*.md", "plans/**/*.md"]
 ---
 
 # Document kinds
