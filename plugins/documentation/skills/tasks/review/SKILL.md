@@ -1,6 +1,6 @@
 ---
 name: review
-description: Use when reviewing a change that touches only documentation or agent metadata, such as Markdown pages, skills or instruction files.
+description: Use when reviewing a commit, PR, range or working change that touches only documentation or agent metadata, such as a README, other Markdown page, skill or AGENTS.md, or checking the fixes to one again.
 ---
 
 # Review a documentation change
