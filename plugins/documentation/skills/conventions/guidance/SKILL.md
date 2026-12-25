@@ -13,7 +13,7 @@ Owns where a rule lives and how it is written so a reader can act on a case its 
 - Keep a topic index of each topic's owner, and check it before writing a rule. The [document kinds index](../document-kinds/SKILL.md) maps each kind of document to its owner.
 - Let a generic rule state the shape, and the consuming project hold its roster.
 - Either import a doc or summarise it.
-- Write each rule to stand alone, without violation sites, plans, phases or tickets. Record violations in the tracker, and incident details in tests, commit messages or the tracker.
+- Write each rule to stand alone, without violation sites, plans, phases or tickets. Record violations in the tracker, and incident details in tests, commit messages or the tracker. A rule that holds only until a change lands is the exception: link that change's item where the rule's readers can see it, keep the rule readable without opening the link, and delete the rule when the change lands.
 - Where delivery copies a rule across a package boundary, generate every copy from one source and fail a check when a copy drifts.
 - Name third-party types, libraries and diagnostics as their owners do; paraphrase only the product's own vocabulary.
 - Move a hook or check with the rule it enforces, and an open question with its section.
@@ -34,4 +34,4 @@ Sort a rule by the cost of missing it:
 
 ## Check
 
-For each changed rule, name its one owner and check that every other mention links to it and that it depends on no plan, phase or ticket. For a handoff note, check that the user's decisions are quoted apart and every finding and proposal is marked.
+For each changed rule, name its one owner and check that every other mention links to it and that it depends on no plan, phase or ticket. For a rule that holds only until a change lands, check instead that it links that change's item where its readers can see it, reads without the link, and is gone once the change has landed. For a handoff note, check that the user's decisions are quoted apart and every finding and proposal is marked.
