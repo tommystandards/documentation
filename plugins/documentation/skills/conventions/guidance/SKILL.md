@@ -2,7 +2,7 @@
 name: guidance
 description: Use when writing, editing or reviewing a standard, skill, contributor guide, agent instruction file or working note such as a handoff, or a rule in one, or deciding which document owns a rule.
 metadata:
-  covers-files: ["**/SKILL.md", "**/AGENTS.md", "**/CLAUDE.md", "CONTRIBUTING.md", "plans/**/*.md"]
+  covers-files: ["**/SKILL.md", "**/AGENTS.md", "**/CLAUDE.md", "CONTRIBUTING.md", "plans/**/*.md", "reviews/**/*.md"]
 ---
 
 # Guidance documents
