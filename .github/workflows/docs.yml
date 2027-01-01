@@ -21,7 +21,7 @@ jobs:
       - run: uv run --locked ruff check
       - run: uv run --locked mypy
       - run: uv run --locked pytest
-      - run: uv tool run --isolated --python 3.15 --from git+https://github.com/tommystandards/python.git@a2ca40e9dd2963cb4d354f8b055ffc23d2f59d7c check-python-standards --root .
+      - run: uv tool run --isolated --python 3.15 --from git+https://github.com/tommystandards/python.git@69d19b9959521aa20519a09b83f500859c1a2fd7 check-python-standards --root .
       - run: uv build --all-packages
       - name: Check this repository's links and instruction files with the installed command
         run: uv tool run --isolated --from ./packages/check-docs check-docs --root .
