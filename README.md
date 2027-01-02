@@ -20,7 +20,7 @@ flowchart TB
     pages[("The project's pages")]:::outside
 
     host -->|"1 loads a convention<br>when it applies"| conventions
-    host -->|"2 runs the review<br>on request"| tasks
+    host -->|"2 runs the review<br>of a change"| tasks
     host -->|"3 writes and reviews"| pages
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
@@ -30,7 +30,7 @@ flowchart TB
 | # | What moves |
 | --- | --- |
 | 1 | The agent loads the convention whose description matches what it is writing |
-| 2 | Asked for a documentation review, the agent runs the review task |
+| 2 | Reviewing a documentation change, the agent runs the review task |
 | 3 | The agent writes and reviews the project's pages by those rules |
 
 <details>
@@ -45,7 +45,7 @@ outside.host = { name = "Claude Code or Codex", kind = "person" }
 outside.pages = { name = "The project's pages", kind = "store" }
 moves = [
     { source = "host", target = "conventions", what = "loads a convention when it applies", detail = "The agent loads the convention whose description matches what it is writing" },
-    { source = "host", target = "tasks", what = "runs the review on request", detail = "Asked for a documentation review, the agent runs the review task" },
+    { source = "host", target = "tasks", what = "runs the review of a change", detail = "Reviewing a documentation change, the agent runs the review task" },
     { source = "host", target = "pages", what = "writes and reviews", detail = "The agent writes and reviews the project's pages by those rules" },
 ]
 ```
@@ -63,7 +63,7 @@ skill loads the whole rule. The plugin sends nothing at session start.
 | [`documentation:page-layout`](plugins/documentation/skills/conventions/page-layout/SKILL.md) | Convention: page layout |
 | [`documentation:diagram`](plugins/documentation/skills/conventions/diagram/SKILL.md) | Convention: diagrams |
 | [`documentation:guidance`](plugins/documentation/skills/conventions/guidance/SKILL.md) | Convention: guidance documents |
-| [`documentation:review`](plugins/documentation/skills/tasks/review/SKILL.md) | Task: documentation review, run on request |
+| [`documentation:review`](plugins/documentation/skills/tasks/review/SKILL.md) | Task: reviewing a change to documentation |
 
 In a project with the plugin enabled, ask Claude Code or Codex to review the
 root README using `documentation:repository-readme`.
