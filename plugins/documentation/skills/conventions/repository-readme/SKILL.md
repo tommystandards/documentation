@@ -3,6 +3,8 @@ name: repository-readme
 description: Use when adding a line to a repository's root README.md or changing it in any other way, however small, when writing or reviewing one, or when moving setup steps and examples out of it into task guides.
 metadata:
   covers-files: ["README.md"]
+  loads-on: {write: README.md}
+  not-on: {write: docs/export/README.md}
 ---
 
 # Repository README

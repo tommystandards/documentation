@@ -3,6 +3,8 @@ name: page-layout
 description: Use when writing, restructuring or reviewing a vision, requirements, design or decision page.
 metadata:
   covers-files: ["designs/**/*.md", "VISION.md"]
+  loads-on: {write: designs/export.md}
+  not-on: {write: docs/export/README.md}
 ---
 
 # Page layout
