@@ -2,7 +2,10 @@
 name: diagram
 description: Use when adding, drawing or reviewing a Mermaid diagram, or deciding whether a Markdown page needs one.
 metadata:
+  covers-text: {"**/*.md": ["```mermaid", "-->", "->>", "subgraph ", "participant ", "classDef "]}
   covers-commands: ["draw-diagram", "uvx draw-diagram"]
+  loads-on: {write: docs/export/README.md, text: "```mermaid"}
+  not-on: {write: docs/export/README.md, text: One more line}
 ---
 
 # Diagram
